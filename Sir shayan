@@ -1,0 +1,64 @@
+#include <iostream>
+using namespace std;
+
+class Ride {
+public:
+    string name;
+    int id;
+    double fare;
+
+    void showDetails() {
+        cout << "Passenger: " << name << endl;
+        cout << "Ride ID: " << id << endl;
+    }
+};
+
+class Economy : public Ride {
+public:
+    double km;
+
+    double getFare() {
+        return fare + (km * 8);
+    }
+
+    void showDetails() {
+        Ride::showDetails();
+        cout << "Final Fare: " << getFare() << endl << endl;
+    }
+};
+
+class Luxury : public Ride {
+public:
+    double km;
+    double extraCharge;
+
+    double getFare() {
+        return fare + (km * 12) + extraCharge;
+    }
+
+    void showDetails() {
+        Ride::showDetails();
+        cout << "Final Fare: " << getFare() << endl;
+    }
+};
+
+int main() {
+
+    Economy eco;
+    eco.name = "Sara";
+    eco.id = 201;
+    eco.fare = 100;
+    eco.km = 15;
+
+    Luxury lux;
+    lux.name = "Ahmed";
+    lux.id = 305;
+    lux.fare = 120;
+    lux.km = 10;
+    lux.extraCharge = 80;
+
+    eco.showDetails();
+    lux.showDetails();
+
+    return 0;
+}
